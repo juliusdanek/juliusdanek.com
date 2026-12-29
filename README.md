@@ -25,7 +25,7 @@ npm run check   # build, then check links, outside requests and what is missing 
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/pages.yml`).
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/pages.yml`). This needs a public repository, with Settings > Pages set to source "GitHub Actions" and custom domain juliusdanek.com.
 
 - `src/privacy.md` says that newsletter opens and clicks are tracked in Buttondown and that sign-ups must be confirmed. If either setting changes, change the text too.
 - juliusdanek.com also has mail records (DKIM TXT, `pm-bounces`, `track`, `_dmarc`). Keep them when changing DNS.
