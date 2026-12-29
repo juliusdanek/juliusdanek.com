@@ -7,6 +7,8 @@
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 {% if image %}<meta property="og:image" content="{{ site.url }}{{ image }}">
-{% endif %}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{% endif %}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
 <link id="fonts" rel="stylesheet" href="/fonts/fonts.css">
