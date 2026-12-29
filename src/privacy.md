@@ -23,7 +23,7 @@ The site is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly
 
 The newsletter is sent with Buttondown, a service of Buttondown, LLC, 1210 E. Cary St. #300-7, Richmond, VA 23219, USA. When you submit the form, Buttondown receives your email address, your IP address, the time and the page you came from. You then get an email with a link to confirm. You are subscribed only after you confirm.
 
-I use your address only to send you new posts. The legal basis is your consent (Art. 6(1)(a) GDPR). Buttondown processes the data for me and stores it in the USA, under a data processing agreement with the EU's standard contractual clauses. See [Buttondown's privacy policy](https://buttondown.com/legal/privacy).
+I use your address only to send you new posts. The emails record whether you open them and which links you click, together with your email address, so that I can see what people read. The legal basis for both is your consent (Art. 6(1)(a) GDPR). Buttondown processes the data for me and stores it in the USA, under a data processing agreement with the EU's standard contractual clauses. See [Buttondown's privacy policy](https://buttondown.com/legal/privacy).
 
 I keep your address for as long as you are subscribed. You can withdraw your consent at any time with the unsubscribe link in every email, or by writing to me. If you also want your address erased from the list, write to me and I will delete it.
 

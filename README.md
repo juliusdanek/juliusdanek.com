@@ -25,7 +25,7 @@ npm run check   # build, then check links, outside requests and what is missing 
 
 ## Launch checklist
 
-1. Open and click tracking is off in Buttondown. If it stays on, `src/privacy.md` has to say so.
+1. Open and click tracking stays on in Buttondown, and `src/privacy.md` says so. If that setting changes, change the text too.
 2. Sign-ups through the form need confirmation in Buttondown.
 3. Set `subscribe.live` to `true` in `src/_data/site.json`, then run `npm run check`.
 4. When the domain is pointed at GitHub Pages, keep the mail records on juliusdanek.com: the DKIM TXT record, `pm-bounces`, `track` and `_dmarc`.
