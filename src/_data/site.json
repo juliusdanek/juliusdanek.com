@@ -4,7 +4,7 @@
   "description": "I like building things and approach life with intense curiosity.",
   "email": "julius@piogen.eu",
   "subscribe": {
-    "live": false,
+    "live": true,
     "service": "Buttondown",
     "action": "https://buttondown.com/api/emails/embed-subscribe/juliusdanek",
     "emailField": "email",
