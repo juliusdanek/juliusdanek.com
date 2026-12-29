@@ -24,7 +24,7 @@ main h3,.list a{font:500 19px/26px var(--sans);letter-spacing:-.01em;text-wrap:p
 .desc,.learned{font-size:17px;line-height:24px;text-wrap:pretty}
 .about{margin-top:-4px}
 .learned{margin-top:8px!important}
-.learned b{font:500 13px/24px var(--sans);margin-right:3px}
+.learned b{font-weight:500}
 .list{display:flex;flex-direction:column;gap:18px}
 .list div{display:flex;justify-content:space-between;align-items:baseline;gap:28px}
 .date{flex:none;font:13px/23px var(--sans);font-variant-numeric:tabular-nums}
@@ -36,4 +36,4 @@ main h3,.list a{font:500 19px/26px var(--sans);letter-spacing:-.01em;text-wrap:p
 .subscribe button{padding:0 16px;font-weight:500;font-size:14px;cursor:pointer}
 .status{flex:100%;margin:0;font:13px/20px var(--sans)}
 footer{padding-top:26px;font-size:17px;line-height:25px}
-@media(max-width:560px){main{padding-top:56px}.top{gap:12px}.portrait{width:64px;height:64px}h1{font-size:26px;line-height:32px}nav a{width:40px}nav{margin-right:-11px}.head{gap:6px}.tag{padding:0 6px}#building li{grid-template-columns:104px minmax(0,1fr);gap:10px 16px}main h3,.list a{font-size:18px}.about{display:contents}#building .desc{margin-top:-3px!important}.learned{grid-column:1/-1;margin-top:0!important}.desc,.learned{font-size:16px;line-height:23px}.shot{font-size:11px}}
+@media(max-width:560px){main{padding-top:56px}.top{gap:12px}.portrait{width:64px;height:64px}h1{font-size:26px;line-height:32px}nav a{width:40px}nav{margin-right:-11px}.head{gap:6px}.tag{padding:0 6px}main h3,.list a{font-size:18px}#building li{display:flow-root}.head{margin-bottom:10px}#building .shot{float:left;width:104px;margin:0 16px 6px 0}.learned{clear:left}.desc,.learned{font-size:16px;line-height:23px}.shot{font-size:11px}}
