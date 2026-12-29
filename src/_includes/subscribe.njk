@@ -5,7 +5,7 @@
 <input type="hidden" name="{{ name }}" value="{{ value }}">
 {%- endfor %}
 <button>Subscribe</button>
-<p class="status" role="status">You will get an email to confirm.</p>
+<p class="status" role="status">You will get an email to confirm. <a class="link" href="/privacy/">Privacy</a></p>
 {%- if not site.subscribe.live %}
 <script>
 document.currentScript.closest('form').addEventListener('submit', e => {

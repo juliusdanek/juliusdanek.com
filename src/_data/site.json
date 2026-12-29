@@ -5,8 +5,8 @@
   "email": "julius@piogen.eu",
   "subscribe": {
     "live": false,
-    "service": "Buttondown (provisional)",
-    "action": "https://buttondown.com/api/emails/embed-subscribe/get-headless",
+    "service": "Buttondown",
+    "action": "https://buttondown.com/api/emails/embed-subscribe/juliusdanek",
     "emailField": "email",
     "hidden": { "embed": "1" }
   }
