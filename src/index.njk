@@ -51,7 +51,7 @@ permalink: /
 
 <section id="building">
 <div class="bar"><h2>Building</h2>
-<button id="graveyard" type="button" aria-pressed="false" hidden><span>Graveyard</span></button></div>
+<button id="graveyard" type="button" hidden><span>Graveyard</span></button></div>
 <ul>
 <li data-status="in-progress">
 <div class="head"><h3>Clonk Harness</h3><span class="year">2026</span><span class="tag in-progress">in-progress</span></div>
@@ -86,7 +86,7 @@ permalink: /
 </ul>
 </section>
 
-<section>
+<section id="writing">
 <h2>Writing</h2>
 <ul class="list">
 {%- for post in collections.writing %}
@@ -159,9 +159,11 @@ function buildPreview() {
 const projects = document.querySelectorAll('#building li'), graveyard = $('graveyard');
 function showKilled(on) {
   for (const li of projects) li.hidden = (li.dataset.status === 'killed') !== on;
-  graveyard.setAttribute('aria-pressed', on);
+  $('building').classList.toggle('killed', on);
+  document.querySelector('#building h2').textContent = on ? 'Graveyard' : 'Building';
+  graveyard.firstElementChild.textContent = on ? 'Back to current' : 'Graveyard';
 }
-graveyard.addEventListener('click', () => showKilled(graveyard.getAttribute('aria-pressed') !== 'true'));
+graveyard.addEventListener('click', () => showKilled(!$('building').classList.contains('killed')));
 graveyard.hidden = false;
 showKilled(false);
 

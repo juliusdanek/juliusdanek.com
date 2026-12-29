@@ -27,6 +27,11 @@ export default function (eleventy) {
   eleventy.addFilter('longDate', date => format(date, { day: 'numeric', month: 'long', year: 'numeric' }));
   // Short description for the feed, unless a post sets its own
   eleventy.addFilter('firstParagraph', html => html.match(/<p>([\s\S]*?)<\/p>/)[1].replace(/<sup[\s\S]*?<\/sup>|<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim());
+  // The next older post on this site; after the oldest one, back to the newest
+  eleventy.addFilter('nextPost', (writing, url) => {
+    const posts = writing.filter(p => !p.external), i = posts.findIndex(p => p.url === url);
+    return posts.length > 1 && i >= 0 ? posts[(i + 1) % posts.length] : null;
+  });
   eleventy.addFilter('isoDate', date => date.toISOString().slice(0, 10));
 
   // The Writing list: posts here plus pieces published elsewhere, newest first

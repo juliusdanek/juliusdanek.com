@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #23513B;outline-offset:3p
 .tag.killed{color:#9B2C22;background:#F6DDD7;box-shadow:none}
 #graveyard{color:#6E685D;background:none}
 #graveyard span{box-shadow:inset 0 0 0 1px #D8D2C5}#graveyard:hover span{color:#9B2C22;box-shadow:inset 0 0 0 1px #9B2C22}
-#graveyard[aria-pressed=true] span{color:#9B2C22;background:#F6DDD7;box-shadow:none}
+#building.killed .tag{display:none}#building.killed #graveyard:hover span{color:#23513B;box-shadow:inset 0 0 0 1px #23513B}
 .tag.shipped{color:#23513B;background:#DEE6D0;box-shadow:none}
 .tag.in-progress{color:#23513B;box-shadow:inset 0 0 0 1px #9DB39A}
 .learned b{color:#26231E}

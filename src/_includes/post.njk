@@ -9,4 +9,6 @@ layout: page.njk
 {{ content | safe }}
 </div>
 </article>
+{% set next = collections.writing | nextPost(page.url) %}
+{% if next %}<p class="next"><span>Read next</span><a class="row" href="{{ next.url }}">{{ next.title }}</a></p>{% endif %}
 {% include "subscribe.njk" %}
