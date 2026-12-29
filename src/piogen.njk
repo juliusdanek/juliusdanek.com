@@ -8,19 +8,5 @@ permalink: /piogen/
 <h1>Piogen Industries</h1>
 <div class="prose">
 <p>I invest in a small number of startups through Piogen Industries.</p>
-<p>To get in touch, write to <a href="mailto:{{ company.email }}">{{ company.email }}</a>.</p>
 </div>
 </article>
-<section id="impressum" lang="de">
-<h2>Impressum</h2>
-<div class="desc">
-<p>{{ company.name }}<br>{{ company.street }}<br>{{ company.city }}</p>
-<dl style="margin-top:16px">
-<dt>Vertreten durch</dt><dd>{{ company.director }}, Geschäftsführer</dd>
-<dt>E-Mail</dt><dd><a class="mark" href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
-<dt>Registergericht</dt><dd>{{ company.registerCourt or "[fehlt noch]" }}</dd>
-<dt>Registernummer</dt><dd>{{ company.registerNumber or "[fehlt noch]" }}</dd>
-{% if company.vatId %}<dt>USt-IdNr.</dt><dd>{{ company.vatId }}</dd>{% endif %}
-</dl>
-</div>
-</section>

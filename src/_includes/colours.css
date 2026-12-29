@@ -2,10 +2,11 @@ body{background:#F8F6F1;color:#26231E}
 a{color:#26231E;text-decoration:none}a:hover{color:#23513B}
 a:focus-visible,button:focus-visible{outline:2px solid #23513B;outline-offset:3px}
 .date,.year,.desc,.learned,nav a,footer{color:#6E685D}
-.mark,.prose a,.row{background:linear-gradient(#DEE6D0,#DEE6D0) no-repeat 0 78%/100% 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.mark,.prose a{color:#23513B;padding:0 2px;margin:0 -2px;transition:background-size .2s}
+.mark,.prose a:not(.plain),.row{background:linear-gradient(#DEE6D0,#DEE6D0) no-repeat 0 78%/100% 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark,.prose a:not(.plain){color:#23513B;padding:0 2px;margin:0 -2px;transition:background-size .2s}
 .intro .mark{animation:sweep .5s cubic-bezier(.3,.7,.3,1) .25s backwards}
-.mark:hover,.prose a:hover{background-size:100% 100%;background-position:0 100%}
+.mark:hover,.prose a:not(.plain):hover{background-size:100% 100%;background-position:0 100%}
+.plain{color:inherit;text-decoration:underline;text-decoration-color:#CFC8B9;text-underline-offset:3px}.plain:hover{color:#26231E;text-decoration-color:currentColor}
 .row{background-size:0 58%;transition:background-size .3s ease-out,color .2s}
 .row:hover,.row:focus-visible,.shot:hover+div .row{background-size:100% 58%}
 @keyframes sweep{from{background-size:0 58%}}
@@ -22,4 +23,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #23513B;outline-offset:3p
 footer{border-top:1px solid #E6E1D7}
 #travel{color:#26231E;background:none;border:1px solid #CFC8B9;transition:background .2s,color .2s,border-color .2s}
 #travel:hover,#travel:focus-visible{color:#fff;background:#5cb85c;border-color:#4cae4c}
-@media (prefers-reduced-motion:reduce){.intro .mark{animation:none}.mark,.prose a,.row,#travel{transition:none}}
+@media (prefers-reduced-motion:reduce){.intro .mark{animation:none}.mark,.prose a:not(.plain),.row,#travel{transition:none}}
