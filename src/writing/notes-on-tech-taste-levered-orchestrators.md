@@ -74,6 +74,6 @@ Thank you to Jimena Mondragon, Matthias Plappert, Clemens Viernickel, Fabian Ruf
 
 [^1]: When I refer to AI throughout this essay, I mostly mean LLMs, including multimodal and media generators.
 
-[^2]: Some good pointers here: [https://www.workingtheorys.com/p/taste-is-eating-silicon-valley](https://www.workingtheorys.com/p/taste-is-eating-silicon-valley).
+[^2]: Some good pointers here: [Taste Is Eating Silicon Valley](https://www.workingtheorys.com/p/taste-is-eating-silicon-valley).
 
 [^3]: Integrated development environments, where most software engineers do most of their work.

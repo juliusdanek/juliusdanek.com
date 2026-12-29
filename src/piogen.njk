@@ -17,7 +17,7 @@ permalink: /piogen/
 <p>{{ company.name }}<br>{{ company.street }}<br>{{ company.city }}</p>
 <dl style="margin-top:16px">
 <dt>Vertreten durch</dt><dd>{{ company.director }}, Geschäftsführer</dd>
-<dt>E-Mail</dt><dd><a class="link" href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
+<dt>E-Mail</dt><dd><a class="mark" href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
 <dt>Registergericht</dt><dd>{{ company.registerCourt or "[fehlt noch]" }}</dd>
 <dt>Registernummer</dt><dd>{{ company.registerNumber or "[fehlt noch]" }}</dd>
 {% if company.vatId %}<dt>USt-IdNr.</dt><dd>{{ company.vatId }}</dd>{% endif %}

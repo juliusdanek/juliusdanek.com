@@ -9,7 +9,6 @@ article h1{text-wrap:balance}
 .prose h4{font-size:15px;margin-top:28px!important}
 main .prose :is(ul,ol){padding-left:24px}main .prose ul{list-style:disc}
 .prose li{margin-bottom:8px}.prose li::marker{color:#8A8376}
-.prose a{text-decoration:underline;text-decoration-color:#A9BD9E;text-underline-offset:3px}.prose a:hover{text-decoration-color:currentColor}
 .prose blockquote{padding-left:18px;border-left:2px solid #CBD8BC;color:#57514A}
 .prose blockquote p{margin-bottom:12px}
 .prose hr{border:0;border-top:1px solid #E6E1D7;margin:36px 0 20px!important}
@@ -17,7 +16,7 @@ main .prose :is(ul,ol){padding-left:24px}main .prose ul{list-style:disc}
 .prose figcaption{margin-top:8px;font:13px/20px var(--sans);color:#6E685D}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;border-radius:4px}
-.footnote-ref{font:12px/1 var(--sans)}.footnote-ref a{padding:4px;text-decoration:none;color:#23513B}
+.footnote-ref{font:12px/1 var(--sans)}.footnote-ref a{padding:4px;margin:0}
 .footnotes{font-size:16px;line-height:25px}.footnotes p{margin-bottom:0}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 24px}dt{color:#6E685D}dd{margin:0}
 @media(max-width:560px){main{padding-top:36px;gap:36px}h1{font-size:28px;line-height:35px}.prose{font-size:18px;line-height:28px}.gallery{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
