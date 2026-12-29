@@ -22,3 +22,11 @@ npm run check   # build, then check links, outside requests and what is missing 
 
 - Fonts, scripts, images and videos load from this site only. `npm run check` fails otherwise.
 - This repository will be public. Keep subscriber data, private addresses, phone numbers and unpublished drafts out of it, including its history.
+
+## Launch checklist
+
+1. Open and click tracking is off in Buttondown. If it stays on, `src/privacy.md` has to say so.
+2. Sign-ups through the form need confirmation in Buttondown.
+3. Set `subscribe.live` to `true` in `src/_data/site.json`, then run `npm run check`.
+4. When the domain is pointed at GitHub Pages, keep the mail records on juliusdanek.com: the DKIM TXT record, `pm-bounces`, `track` and `_dmarc`.
+5. Once the site is live, switch the newsletter to `/feed.xml` and `/subscribed/`.
