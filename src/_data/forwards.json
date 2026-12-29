@@ -1,0 +1,8 @@
+[
+  { "from": "/about/", "to": "/" },
+  { "from": "/articles/", "to": "/headless/" },
+  { "from": "/articles/welcome-to-get-headless/", "to": "/headless/articles/welcome-to-get-headless/" },
+  { "from": "/articles/digest-1/", "to": "/headless/articles/digest-1/" },
+  { "from": "/articles/digest-2/", "to": "/headless/articles/digest-2/" },
+  { "from": "/articles/interview-michael-blau-drip/", "to": "/headless/articles/interview-michael-blau-drip/" }
+]

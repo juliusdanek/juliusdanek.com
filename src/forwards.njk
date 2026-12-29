@@ -1,0 +1,13 @@
+---
+pagination: { data: forwards, size: 1, alias: forward }
+permalink: "{{ forward.from }}"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="{{ site.url }}{{ forward.to }}">
+<meta http-equiv="refresh" content="0; url={{ forward.to }}">
+<p>This page has moved to <a href="{{ forward.to }}">{{ site.url }}{{ forward.to }}</a>.</p>
+</html>

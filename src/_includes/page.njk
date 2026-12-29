@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+{% include "head.njk" %}
+<style>
+{% include "colours.css" %}
+{% include "layout.css" %}
+{% include "prose.css" %}
+</style>
+<style>:root{--serif:Newsreader,Georgia,serif;--sans:Geist,'Helvetica Neue',Arial,sans-serif}</style>
+</head>
+<body>
+<main>
+<a class="home row" href="/">Julius Danek</a>
+{{ content | safe }}
+</main>
+</body>
+</html>

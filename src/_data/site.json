@@ -1,0 +1,13 @@
+{
+  "url": "https://juliusdanek.com",
+  "title": "Julius Danek",
+  "description": "I like building things and approach life with intense curiosity.",
+  "email": "julius@piogen.eu",
+  "subscribe": {
+    "live": false,
+    "service": "Buttondown (provisional)",
+    "action": "https://buttondown.com/api/emails/embed-subscribe/get-headless",
+    "emailField": "email",
+    "hidden": { "embed": "1" }
+  }
+}

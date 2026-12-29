@@ -1,0 +1,12 @@
+---
+layout: page.njk
+---
+<article>
+<h1>{{ title }}</h1>
+<p class="byline"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></p>
+{% if image %}<img class="lead" src="{{ image }}" alt="">{% endif %}
+<div class="prose">
+{{ content | safe }}
+</div>
+</article>
+{% include "subscribe.njk" %}

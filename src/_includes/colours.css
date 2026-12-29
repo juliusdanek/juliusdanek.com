@@ -1,0 +1,24 @@
+body{background:#F8F6F1;color:#26231E}
+a{color:#26231E;text-decoration:none}a:hover{color:#23513B}
+a:focus-visible,button:focus-visible{outline:2px solid #23513B;outline-offset:3px}
+h2,.date,.year,.desc,.learned,nav a,footer{color:#6E685D}
+.mark,.row{background:linear-gradient(#DEE6D0,#DEE6D0) no-repeat 0 78%/100% 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark{color:#23513B;padding:0 2px;margin:0 -2px;animation:sweep .5s cubic-bezier(.3,.7,.3,1) .25s backwards}
+.link{color:inherit;text-decoration:underline;text-decoration-color:#A9BD9E;text-underline-offset:3px}.link:hover{text-decoration-color:currentColor}
+.mark:hover{background-size:100% 100%}
+.row{background-size:0 58%;transition:background-size .3s ease-out,color .2s}
+.row:hover,.row:focus-visible,.shot:hover+div .row{background-size:100% 58%}
+@keyframes sweep{from{background-size:0 58%}}
+.shot{background:#ECE8DE;box-shadow:0 0 0 1px #E0DACE;color:#6E685D}
+.tag{color:#6E685D;box-shadow:inset 0 0 0 1px #D8D2C5}
+.tag.killed{color:#9B2C22;background:#F6DDD7;box-shadow:none}
+#graveyard{color:#6E685D;background:none}#graveyard:hover{color:#9B2C22}
+#graveyard[aria-pressed=true]{color:#9B2C22;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.tag.shipped{color:#23513B;background:#DEE6D0;box-shadow:none}
+.tag.in-progress{color:#23513B;box-shadow:inset 0 0 0 1px #9DB39A}
+.learned b{color:#26231E}
+.subscribe label,.status{color:#6E685D}.subscribe input{color:#26231E;background:#fff;border:1px solid #CFC8B9}.subscribe button{color:#fff;background:#23513B;border:1px solid #23513B}.subscribe button:hover{background:#1A3E2D}.subscribe input:focus-visible{outline:2px solid #23513B;outline-offset:1px}
+footer{border-top:1px solid #E6E1D7}
+#travel{color:#26231E;background:none;border:1px solid #CFC8B9;transition:background .2s,color .2s,border-color .2s}
+#travel:hover,#travel:focus-visible{color:#fff;background:#5cb85c;border-color:#4cae4c}
+@media (prefers-reduced-motion:reduce){.mark{animation:none}.row,#travel{transition:none}}

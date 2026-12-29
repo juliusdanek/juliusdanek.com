@@ -1,0 +1,17 @@
+<form class="subscribe" method="post"{% if site.subscribe.live %} action="{{ site.subscribe.action }}"{% endif %}>
+<label for="email">Get new posts by email</label>
+<input id="email" type="email" name="{{ site.subscribe.emailField }}" placeholder="you@example.com" autocomplete="email" required>
+{%- for name, value in site.subscribe.hidden %}
+<input type="hidden" name="{{ name }}" value="{{ value }}">
+{%- endfor %}
+<button>Subscribe</button>
+<p class="status" role="status">You will get an email to confirm.</p>
+{%- if not site.subscribe.live %}
+<script>
+document.currentScript.closest('form').addEventListener('submit', e => {
+  e.preventDefault();
+  e.target.querySelector('.status').textContent = 'Not connected yet. Your address was not sent or saved.';
+});
+</script>
+{%- endif %}
+</form>

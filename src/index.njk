@@ -1,0 +1,214 @@
+---
+permalink: /
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{% include "head.njk" %}
+
+<!-- The time machine switches these three off one by one: fonts, colours, layout -->
+<style id="colours">
+{% include "colours.css" %}
+</style>
+<style id="layout">
+{% include "layout.css" %}
+</style>
+
+<!-- The time machine itself -->
+<style>
+:root{--serif:Newsreader,'Iowan Old Style',Georgia,serif;--sans:Geist,'Helvetica Neue',Arial,sans-serif}
+#machine{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;font:15px/25px Menlo,Consolas,'Courier New',monospace}
+#machine[hidden]{display:none}
+#bench{flex:1;min-height:0;display:flex;transform:translateY(100%);transition:transform .35s ease-out}
+#machine.open #bench{transform:none}
+#editor{flex:0 0 52%;box-sizing:border-box;overflow:hidden;background:#272822;color:#F8F8F2;display:flex;flex-direction:column}
+#tab{background:#1E1F1C;color:#CFCFC2;padding:8px 16px;font-size:13px}
+#code{margin:0;padding:14px 16px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+#code i{font-style:normal}.t{color:#F92672}.a{color:#A6E22E}.s{color:#E6DB74}.c{color:#A39E88}
+#code::after{content:'';display:inline-block;width:2px;height:17px;background:#F8F8F0;vertical-align:-3px}
+#preview{flex:1;min-width:0;background:#fff;overflow:hidden}
+#bar{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 6px 0 16px;background:#1E1F1C;color:#CFCFC2}
+#year{color:#AE81FF}
+#skip{min-height:44px;padding:0 12px;font:inherit;color:#F8F8F2;background:none;border:0;cursor:pointer}
+@media(max-width:700px){ #bench{flex-direction:column}#editor{flex-basis:56%}#machine{font-size:12px;line-height:18px}#code{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top">
+<h1>Julius Danek</h1>
+<nav aria-label="Profiles"><a href="https://github.com/juliusdanek" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a> <a href="https://www.linkedin.com/in/juliusdanek" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a> <a href="https://x.com/juliusdanek" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></nav>
+</div>
+<div class="intro">
+<p>I like building things and approach life with intense curiosity.</p>
+<p>I currently reside in Berlin with my Mexican-German family after living in China, the Netherlands and the United States.</p>
+<p>In my current work I lead global expansion at Stripe with a cracked team. I also <a class="mark" href="/piogen/">invest</a> in a small number of startups.</p>
+</div>
+</header>
+
+<section id="building">
+<div class="bar"><h2>Building</h2>
+<button id="graveyard" type="button" aria-pressed="false" hidden>Graveyard</button></div>
+<ul>
+<li data-status="shipped">
+<a class="shot" href="https://dfdxlabs.com/research/2026/hans-kraemer" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/hans-kraemer.jpg" width="176" height="132" alt=""></a>
+<div><div class="head"><h3><a class="row" href="https://dfdxlabs.com/research/2026/hans-kraemer" target="_blank" rel="noopener">Hans Krämer</a></h3><span class="year">2026</span><span class="tag shipped">shipped</span></div>
+<p class="desc">An AI agent that ran a business on its own for three weeks and earned $1.54. Built with <a class="link" href="https://matthiasplappert.com/" target="_blank" rel="noopener">Matthias Plappert</a>.</p>
+<p class="learned"><b>Learned</b> Agents love bureaucracy; the agentic economy is in its infancy.</p></div>
+</li>
+<li data-status="in-progress">
+<div class="shot"><img src="/img/clonk-harness.jpg" width="176" height="132" alt="A Clonk landscape with tunnels dug by an AI agent"></div>
+<div><div class="head"><h3>Clonk Harness</h3><span class="year">2026</span><span class="tag in-progress">in-progress</span></div>
+<p class="desc">Building a harness that allows agents to play <a class="link" href="https://en.wikipedia.org/wiki/Clonk" target="_blank" rel="noopener">Clonk</a> autonomously.</p>
+<p class="learned"><b>Learned</b> Harnesses need strong design and opinions; gyms, benchmarking, navigation algorithms.</p></div>
+</li>
+<li data-status="killed">
+<div class="shot"><img src="/img/aduana-clara.jpg" width="176" height="132" alt="The Aduana Clara home page, a search box for questions on Mexican customs"></div>
+<div><div class="head"><h3>Aduana Clara</h3><span class="year">2026</span><span class="tag killed">killed</span></div>
+<p class="desc">A Q&amp;A site for Mexican customs law. Every answer cites official sources – modeled on <a class="link" href="https://www.openevidence.com/" target="_blank" rel="noopener">OpenEvidence</a>. Can’t find a viable business model.</p>
+<p class="learned"><b>Learned</b> Query routers; complex data retrieval through embeddings; good evals.</p></div>
+</li>
+<li data-status="killed">
+<div class="shot"><img src="/img/papierkram.jpg" width="176" height="132" alt="The Papierkram Mac app, listing filed documents by year"></div>
+<div><div class="head"><h3>Papierkram</h3><span class="year">2026</span><span class="tag killed">killed</span></div>
+<p class="desc">All your documents in one place. Local agents search and categorize – no need to maintain folder structures on your computer. Might revive.</p>
+<p class="learned"><b>Learned</b> Building and optimizing with local models.</p></div>
+</li>
+<li data-status="killed">
+<a class="shot" href="/headless/" tabindex="-1" aria-hidden="true"><img src="/img/get-headless.jpg" width="176" height="132" alt=""></a>
+<div><div class="head"><h3><a class="row" href="/headless/">get-headless.ai</a></h3><span class="year">2026</span><span class="tag killed">killed</span></div>
+<p class="desc">Publication on the headless economy, where AI agents are the users and economic buyers.</p>
+<p class="learned"><b>Learned</b> How agents see websites; met many cool people.</p></div>
+</li>
+</ul>
+</section>
+
+<section>
+<h2>Writing</h2>
+<ul class="list">
+{%- for post in collections.writing %}
+<li><div><a class="row" href="{{ post.url }}"{% if post.external %} target="_blank" rel="noopener"{% endif %}>{{ post.title }}</a> <span class="date">{{ post.date | monthYear }}</span></div></li>
+{%- endfor %}
+</ul>
+{% include "subscribe.njk" %}
+</section>
+
+<section>
+<h2>Archive</h2>
+<ul class="list">
+<li><div><a class="row" href="/2015/">My first website</a> <span class="date">2015</span></div>
+<p class="desc">Built by hand with HTML and jQuery while I was learning to code.</p></li>
+</ul>
+<button id="travel" type="button">Time travel to 2015</button>
+</section>
+
+<footer>For investments, write to <a class="row" href="mailto:{{ site.email }}">{{ site.email }}</a>.<br><a class="link" href="/piogen/#impressum">Impressum</a></footer>
+</main>
+
+<div id="machine" hidden>
+<div id="bench" aria-hidden="true">
+<div id="editor"><div id="tab">index.html</div><pre id="code"></pre></div>
+<div id="preview"></div>
+</div>
+<div id="bar"><span aria-hidden="true">var year = <span id="year">2026</span>;</span><button id="skip" type="button">Skip</button></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), DEST = '/2015/';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let running = false;
+
+// Lines from the real 2015 index.html, shortened. show: what the preview gains once the line is typed.
+const LINES = [
+  ['<title>Julius Danek</title>'],
+  ['<a class="navbar-brand" href="#page-top">Julius Danek</a>', p => p.nav.hidden = false],
+  ['<h1 class="text-center">Hi, I am Julius</h1>', p => p.h1.hidden = false],
+  ['<button class="btn btn-lg btn-success munich">Home</button>', p => p.b[0].hidden = false],
+  ['<button class="btn btn-lg btn-primary education">Education</button>', p => p.b[1].hidden = false],
+  ['<button class="btn btn-lg btn-success travel">Travels</button>', p => p.b[2].hidden = false],
+  ['<img src="images/08_Muenchen_Panorama-small.jpg">', p => p.img.hidden = false],
+  ['<link rel="stylesheet" href="bootstrap/css/bootstrap.css">', p => p.css.disabled = false, 450],
+  ['<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"><\/script>'],
+  ["$('body').fadeIn('slow');", null, 350],
+];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const paint = s => esc(s).replace(/("[^"]*"?|'[^']*'?)|(&lt;\/?\w*|>)|(\b[\w-]+(?==))/g,
+  (m, str, tag, attr) => `<i class="${str ? 's' : tag ? 't' : 'a'}">${m}</i>`);
+
+function buildPreview() {
+  const root = $('preview').shadowRoot || $('preview').attachShadow({mode: 'open'});
+  root.innerHTML = `<link rel="stylesheet" media="not all" href="/2015/bootstrap/css/bootstrap.css">
+<style>[hidden]{display:none!important}.page{padding:8px;font-family:Times,serif}
+.on.page{padding:0;font:14px/1.43 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#333}
+.on nav{height:51px;background:#F7F7F7;border-bottom:1px solid #000}.on .navbar-brand{color:#777}
+.on .btns{text-align:center}.on .btn{margin:0 4px 10px}.on img{display:block;margin:0 auto;width:60%}</style>
+<div class="page"><nav hidden><a class="navbar-brand" href="#" tabindex="-1">Julius Danek</a></nav>
+<h1 class="text-center" hidden>Hi, I am Julius</h1>
+<div class="btns"><button class="btn btn-lg btn-success" tabindex="-1" hidden>Home</button> <button class="btn btn-lg btn-primary" tabindex="-1" hidden>Education</button> <button class="btn btn-lg btn-success" tabindex="-1" hidden>Travels</button></div>
+<img src="/2015/images/08_Muenchen_Panorama-small.jpg" width="240" alt="" hidden></div>`;
+  const q = s => root.querySelector(s), link = q('link'), page = q('.page');
+  return {nav: q('nav'), h1: q('h1'), b: root.querySelectorAll('button'), img: q('img'),
+    css: {set disabled(v) { link.media = v ? 'not all' : 'all'; page.classList.toggle('on', !v); }}};
+}
+
+// The list shows shipped and in-progress projects; Graveyard swaps it for the killed ones
+const projects = document.querySelectorAll('#building li'), graveyard = $('graveyard');
+function showKilled(on) {
+  for (const li of projects) li.hidden = (li.dataset.status === 'killed') !== on;
+  graveyard.setAttribute('aria-pressed', on);
+}
+graveyard.addEventListener('click', () => showKilled(graveyard.getAttribute('aria-pressed') !== 'true'));
+graveyard.hidden = false;
+showKilled(false);
+
+const year = y => $('year').textContent = y;
+const leave = () => { location.href = DEST + '#from-2026'; };
+
+async function travel() {
+  if (running) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = DEST; return; }
+  running = true;
+  const preview = buildPreview();
+  $('machine').hidden = false;
+  scrollTo({top: 0, behavior: 'smooth'});
+  await wait(650);
+  // 1. Take the 2026 page apart until only the HTML is left
+  document.documentElement.style.cssText = '--serif:Times,serif;--sans:Times,serif'; $('fonts').disabled = true; year(2025);
+  await wait(420); $('colours').disabled = true; year(2024);
+  await wait(420); $('layout').disabled = true; year(2023);
+  await wait(750);
+  // 2. Write the 2015 page by hand, with a live preview
+  $('machine').classList.add('open'); year(2022);
+  await wait(420);
+  document.querySelector('main').hidden = true;
+  let done = '';
+  for (const [i, [line, show, pause]] of LINES.entries()) {
+    const start = performance.now(), ms = line.length * 6.5;
+    await new Promise(r => requestAnimationFrame(function step(now) {
+      const n = Math.min(line.length, Math.ceil((now - start) / ms * line.length));
+      $('code').innerHTML = done + paint(line.slice(0, Math.max(0, n)));
+      n < line.length ? requestAnimationFrame(step) : r();
+    }));
+    done += paint(line) + '\n';
+    if (show) show(preview);
+    year(Math.max(2015, 2021 - Math.floor(i * 7 / LINES.length)));
+    await wait(pause || 70);
+  }
+  year(2015);
+  // 3. Hand over to the real site, which fades in with its own jQuery 1.11.2
+  $('machine').style.cssText = 'transition:opacity .3s;opacity:0';
+  document.body.style.background = '#fff';
+  await wait(320);
+  leave();
+}
+$('travel').addEventListener('click', travel);
+$('skip').addEventListener('click', leave);
+addEventListener('keydown', e => { if (running && e.key === 'Escape') leave(); });
+addEventListener('pageshow', e => { if (e.persisted && running) location.reload(); });
+}
+</script>
+</body>
+</html>

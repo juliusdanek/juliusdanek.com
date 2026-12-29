@@ -1,0 +1,16 @@
+{
+  "name": "juliusdanek.com",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "rm -rf _site && eleventy",
+    "check": "npm run build && node check.js"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
+    "markdown-it-footnote": "^4.2.0"
+  }
+}
