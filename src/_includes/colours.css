@@ -1,7 +1,7 @@
 body{background:#F8F6F1;color:#26231E}
 a{color:#26231E;text-decoration:none}a:hover{color:#23513B}
 a:focus-visible,button:focus-visible{outline:2px solid #23513B;outline-offset:3px}
-h2,.date,.year,.desc,.learned,nav a,footer{color:#6E685D}
+.date,.year,.desc,.learned,nav a,footer{color:#6E685D}
 .mark,.prose a,.row{background:linear-gradient(#DEE6D0,#DEE6D0) no-repeat 0 78%/100% 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mark,.prose a{color:#23513B;padding:0 2px;margin:0 -2px;transition:background-size .2s}
 .intro .mark{animation:sweep .5s cubic-bezier(.3,.7,.3,1) .25s backwards}
@@ -12,8 +12,9 @@ h2,.date,.year,.desc,.learned,nav a,footer{color:#6E685D}
 .shot{background:#ECE8DE;box-shadow:0 0 0 1px #E0DACE;color:#6E685D}
 .tag{color:#6E685D;box-shadow:inset 0 0 0 1px #D8D2C5}
 .tag.killed{color:#9B2C22;background:#F6DDD7;box-shadow:none}
-#graveyard{color:#6E685D;background:none}#graveyard:hover{color:#9B2C22}
-#graveyard[aria-pressed=true]{color:#9B2C22;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#graveyard{color:#6E685D;background:none}
+#graveyard span{box-shadow:inset 0 0 0 1px #D8D2C5}#graveyard:hover span{color:#9B2C22;box-shadow:inset 0 0 0 1px #9B2C22}
+#graveyard[aria-pressed=true] span{color:#9B2C22;background:#F6DDD7;box-shadow:none}
 .tag.shipped{color:#23513B;background:#DEE6D0;box-shadow:none}
 .tag.in-progress{color:#23513B;box-shadow:inset 0 0 0 1px #9DB39A}
 .learned b{color:#26231E}
