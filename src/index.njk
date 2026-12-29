@@ -1,6 +1,9 @@
 ---
 permalink: /
 ---
+{%- macro pops(pictures) -%}
+<span class="pops" aria-hidden="true">{% for p in pictures %}<img{% if p.look %} class="{{ p.look }}"{% endif %} src="/img/pops/{{ p.src }}" alt="" style="--w:{{ p.w }}px;--x:{{ p.x }}px;--y:{{ p.y }}px;--r:{{ p.r }}deg;--d:{{ loop.index0 * 60 }}ms">{% endfor %}</span>
+{%- endmacro -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +16,11 @@ permalink: /
 </style>
 <style id="layout">
 {% include "layout.css" %}
+</style>
+
+<!-- Pictures that pop up on links. Kept apart from the layout, so that they stay hidden while the time machine runs. -->
+<style>
+{% include "pops.css" %}
 </style>
 
 <!-- The time machine itself -->
@@ -45,7 +53,11 @@ permalink: /
 <div class="intro">
 <p>I like building things and approach life with intense curiosity.</p>
 <p>I currently reside in Berlin with my Mexican-German family after living in China, the Netherlands and the United States.</p>
-<p>In my current work I lead global expansion at Stripe with a cracked team. I also <a class="mark" href="/piogen/">invest</a> in a small number of startups.</p>
+<p>In my current work I lead global expansion at Stripe with a cracked team. I also <a class="mark pop" href="/piogen/">invest{{ pops([
+  {src: "cofleet.svg", w: 56, x: -64, y: 2, r: -9},
+  {src: "alphora.png", w: 60, x: 0, y: -9, r: 4, look: "tile"},
+  {src: "synthefy.png", w: 56, x: 64, y: 1, r: 10, look: "tile"}
+]) }}</a> in a small number of startups.</p>
 </div>
 </header>
 
@@ -56,13 +68,18 @@ permalink: /
 <li data-status="in-progress">
 <div class="head"><h3>Clonk Harness</h3><span class="year">2026</span><span class="tag in-progress">in-progress</span></div>
 <div class="shot"><img src="/img/clonk-harness.jpg" width="176" height="132" alt="A Clonk landscape with tunnels dug by an AI agent"></div>
-<div class="about"><p class="desc">Building a harness that allows agents to play <a class="mark" href="https://en.wikipedia.org/wiki/Clonk" target="_blank" rel="noopener">Clonk</a> autonomously.</p>
+<div class="about"><p class="desc">Building a harness that allows agents to play <a class="mark pop" href="https://en.wikipedia.org/wiki/Clonk" target="_blank" rel="noopener">Clonk{{ pops([
+  {src: "clonk.png", w: 44, x: -30, y: 0, r: -6},
+  {src: "wipf.png", w: 58, x: 30, y: 2, r: 7}
+]) }}</a> autonomously.</p>
 <p class="learned"><b>Learned:</b> Harnesses need strong design and opinions; gyms, benchmarking, navigation algorithms.</p></div>
 </li>
 <li data-status="shipped">
 <div class="head"><h3><a class="row" href="https://dfdxlabs.com/research/2026/hans-kraemer" target="_blank" rel="noopener">Hans Krämer</a></h3><span class="year">2026</span><span class="tag shipped">shipped</span></div>
 <a class="shot" href="https://dfdxlabs.com/research/2026/hans-kraemer" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/hans-kraemer.jpg" width="176" height="132" alt=""></a>
-<div class="about"><p class="desc">An AI agent that ran a business on its own for three weeks and earned $1.54. Built with <a class="mark" href="https://matthiasplappert.com/" target="_blank" rel="noopener">Matthias Plappert</a>.</p>
+<div class="about"><p class="desc">An AI agent that ran a business on its own for three weeks and earned $1.54. Built with <a class="mark pop" href="https://matthiasplappert.com/" target="_blank" rel="noopener">Matthias Plappert{{ pops([
+  {src: "matthias-plappert.jpg", w: 84, x: 0, y: -2, r: -5, look: "round"}
+]) }}</a>.</p>
 <p class="learned"><b>Learned:</b> Agents love bureaucracy; the agentic economy is in its infancy.</p></div>
 </li>
 <li data-status="killed">
@@ -125,6 +142,46 @@ permalink: /
 </div>
 <div id="bar"><span aria-hidden="true">var year = <span id="year">2026</span>;</span><button id="skip" type="button">Skip</button></div>
 </div>
+
+<script>
+// Pop-ups on links: keep them on the screen, and show each one once on touch screens, which have no hover
+{
+const links = document.querySelectorAll('.pop'), wait = ms => new Promise(r => setTimeout(r, ms));
+const fit = a => {
+  const box = a.getBoundingClientRect(), centre = box.left + box.width / 2, width = document.documentElement.clientWidth;
+  let left = Infinity, right = -Infinity;
+  for (const img of a.querySelectorAll('.pops img')) {
+    const x = parseFloat(img.style.getPropertyValue('--x')), half = parseFloat(img.style.getPropertyValue('--w')) / 2 + 6;
+    left = Math.min(left, centre + x - half); right = Math.max(right, centre + x + half);
+  }
+  a.style.setProperty('--s', Math.max(0, 6 - left) + Math.min(0, width - 6 - right) + 'px');
+};
+for (const a of links) for (const type of ['pointerenter', 'focus']) a.addEventListener(type, () => fit(a));
+
+if (matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)').matches) {
+  const inView = new Set();
+  let busy = false;
+  const next = async () => {
+    if (busy) return;
+    busy = true;
+    await wait(500);
+    const [a] = inView;
+    if (a) {
+      inView.delete(a); seen.unobserve(a); fit(a);
+      await Promise.allSettled([...a.querySelectorAll('.pops img')].map(img => img.decode()));
+      a.classList.add('up'); await wait(2400); a.classList.remove('up');
+    }
+    busy = false;
+    if (inView.size) next();
+  };
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) inView[e.isIntersecting ? 'add' : 'delete'](e.target);
+    if (inView.size) next();
+  }, {rootMargin: '-20% 0px -20% 0px'});
+  for (const a of links) seen.observe(a);
+}
+}
+</script>
 
 <script>
 {

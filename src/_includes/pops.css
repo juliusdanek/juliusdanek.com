@@ -1,0 +1,11 @@
+/* Small pictures that spring up from behind a link on hover, on keyboard focus and, on touch screens, once as it scrolls into view.
+   Per picture: --w width, --x and --y place, --r tilt, --d delay. --s moves the group sideways to keep it on the screen. */
+.pop{position:relative;white-space:nowrap}
+.pops{position:absolute;z-index:2;left:50%;bottom:calc(100% + 2px);width:0;height:0;pointer-events:none}
+.pops img{position:absolute;left:0;bottom:0;box-sizing:border-box;width:var(--w);max-width:none;height:auto;transform:translate(calc(-50% + var(--x) + var(--s,0px)),34px) scale(0);transform-origin:50% 100%;transition:transform .22s ease-in;filter:drop-shadow(0 3px 3px rgba(60,45,20,.18))}
+.pops .tile{aspect-ratio:1;padding:9px;object-fit:contain;background:#fff;border-radius:22%}
+.pops .round{aspect-ratio:1;object-fit:cover;border:3px solid #fff;border-radius:50%}
+@media(hover:hover){.pop:hover .pops img{transform:translate(calc(-50% + var(--x) + var(--s,0px)),var(--y)) rotate(var(--r));transition:transform .5s cubic-bezier(.3,1.7,.5,1) var(--d)}}
+.pop:focus-visible .pops img,.pop.up .pops img{transform:translate(calc(-50% + var(--x) + var(--s,0px)),var(--y)) rotate(var(--r));transition:transform .5s cubic-bezier(.3,1.7,.5,1) var(--d)}
+@media(prefers-reduced-motion:reduce){.pop .pops img{transition:none!important}}
+@media print{.pops{display:none}}
