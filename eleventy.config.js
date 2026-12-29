@@ -23,7 +23,7 @@ export default function (eleventy) {
   });
 
   const format = (date, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(date);
-  eleventy.addFilter('monthYear', date => format(date, { month: 'short', year: 'numeric' }).replace('Sept', 'Sep'));
+  eleventy.addFilter('monthYear', date => format(new Date(date), { month: 'short', year: 'numeric' }).replace('Sept', 'Sep'));
   eleventy.addFilter('longDate', date => format(date, { day: 'numeric', month: 'long', year: 'numeric' }));
   // Short description for the feed, unless a post sets its own
   eleventy.addFilter('firstParagraph', html => html.match(/<p>([\s\S]*?)<\/p>/)[1].replace(/<sup[\s\S]*?<\/sup>|<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim());

@@ -96,6 +96,16 @@ permalink: /
 {% include "subscribe.njk" %}
 </section>
 
+<section id="podcasts">
+<h2>Podcasts</h2>
+<ul class="list">
+{%- for episode in podcasts %}
+<li><div><a class="row" href="{{ episode.url }}" target="_blank" rel="noopener"{% if episode.lang != "en" %} lang="{{ episode.lang }}"{% endif %}>{{ episode.title }}</a> <span class="date">{{ episode.date | monthYear }}</span></div>
+<p class="desc">{{ episode.show }} <abbr class="lang" title="{{ "In German" if episode.lang == "de" else "In English" }}">{{ episode.lang | upper }}</abbr></p></li>
+{%- endfor %}
+</ul>
+</section>
+
 <section>
 <h2>Archive</h2>
 <ul class="list">

@@ -13,6 +13,7 @@ npm run check   # build, then check links, outside requests and what is missing 
 - `src/writing/*.md`: posts. The file name is the address, so `starting-again.md` becomes `/starting-again/`. To publish a post, add a file with `title` and `date` at the top. An optional `image` is shown under the title and in link previews; pages without one use the portrait. Each post links to the next older one under “Read next”.
 - `src/index.njk`: homepage, including the projects and the time travel to 2015
 - `src/_data/elsewhere.json`: posts published on other sites that the homepage lists
+- `src/_data/podcasts.json`: podcast episodes that the homepage lists, newest first
 - `src/_data/site.json`: site address, contact email and the newsletter form address
 - `src/_data/company.json`: company details for the Impressum on `/impressum/`
 - `src/_data/forwards.json`: old get-headless.ai addresses and where they go now. The blog.piogen.eu posts keep their old paths, so they need no forwarding page.
