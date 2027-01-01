@@ -144,9 +144,9 @@ permalink: /
 </div>
 
 <script>
-// Pop-ups on links: keep them on the screen, and show each one once on touch screens, which have no hover
+// Pop-ups on links: keep them on the screen, and show them while scrolling on touch screens, which have no hover
 {
-const links = document.querySelectorAll('.pop'), wait = ms => new Promise(r => setTimeout(r, ms));
+const links = document.querySelectorAll('.pop');
 const fit = a => {
   const box = a.getBoundingClientRect(), centre = box.left + box.width / 2, width = document.documentElement.clientWidth;
   let left = Infinity, right = -Infinity;
@@ -158,27 +158,20 @@ const fit = a => {
 };
 for (const a of links) for (const type of ['pointerenter', 'focus']) a.addEventListener(type, () => fit(a));
 
+// A link pops when it scrolls into the middle band of the screen, from above or below, every time. Its pictures
+// go back when it leaves the band, when the next link pops, or after a moment, so that they don't stay over the text.
 if (matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)').matches) {
-  const inView = new Set();
-  let busy = false;
-  const next = async () => {
-    if (busy) return;
-    busy = true;
-    await wait(500);
-    const [a] = inView;
-    if (a) {
-      inView.delete(a); seen.unobserve(a); fit(a);
-      await Promise.allSettled([...a.querySelectorAll('.pops img')].map(img => img.decode()));
-      a.classList.add('up'); await wait(2400); a.classList.remove('up');
+  let up, timer;
+  const lower = () => { clearTimeout(timer); up?.classList.remove('up'); up = null; };
+  const band = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) { if (target === up) lower(); continue; }
+      lower(); fit(target);
+      up = target; up.classList.add('up'); timer = setTimeout(lower, 2500);
     }
-    busy = false;
-    if (inView.size) next();
-  };
-  const seen = new IntersectionObserver(entries => {
-    for (const e of entries) inView[e.isIntersecting ? 'add' : 'delete'](e.target);
-    if (inView.size) next();
-  }, {rootMargin: '-20% 0px -20% 0px'});
-  for (const a of links) seen.observe(a);
+  }, {root: document, rootMargin: '-30% 0px -35% 0px'});
+  // Wait for the pictures, so that the first pop is as quick as the later ones
+  Promise.allSettled([...document.querySelectorAll('.pops img')].map(img => img.decode())).then(() => links.forEach(a => band.observe(a)));
 }
 }
 </script>

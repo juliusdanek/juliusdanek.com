@@ -1,4 +1,4 @@
-/* Small pictures that spring up from behind a link on hover, on keyboard focus and, on touch screens, once as it scrolls into view.
+/* Small pictures that spring up from behind a link on hover, on keyboard focus and, on touch screens, each time it scrolls into the middle of the screen.
    Per picture: --w width, --x and --y place, --r tilt, --d delay. --s moves the group sideways to keep it on the screen. */
 .pop{position:relative;white-space:nowrap}
 .pops{position:absolute;z-index:2;left:50%;bottom:calc(100% + 2px);width:0;height:0;pointer-events:none}
